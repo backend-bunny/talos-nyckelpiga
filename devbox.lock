@@ -159,41 +159,41 @@
         }
       }
     },
-    "cosign@3.1.3": {
-      "last_modified": "2026-11-22T18:15:35Z",
-      "resolved": "github:NixOS/nixpkgs/619c39f6eac5d1ed6b8f073a9414baf7034b2356#cosign",
+    "cosign@3.1.6": {
+      "last_modified": "2026-11-28T20:25:06Z",
+      "resolved": "github:NixOS/nixpkgs/9de57ddbd4f8f6001f08020a2db0187e2e499888#cosign",
       "source": "devbox-search",
-      "version": "3.1.3",
+      "version": "3.1.6",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/476s7bfbn950krvzbgk5x65nmzjsry1w-cosign-3.1.3",
+              "path": "/nix/store/pdvx9q00sdf4g7saxxakwjwnvd2zixx9-cosign-3.1.6",
               "default": true
             }
           ],
-          "store_path": "/nix/store/476s7bfbn950krvzbgk5x65nmzjsry1w-cosign-3.1.3"
+          "store_path": "/nix/store/pdvx9q00sdf4g7saxxakwjwnvd2zixx9-cosign-3.1.6"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/nlgx1mm1gr7xsgxxjwbrnhw4dw3vnw9d-cosign-3.1.3",
+              "path": "/nix/store/af0iyqsxpaxkax3d7abm1j18n42aqnzq-cosign-3.1.6",
               "default": true
             }
           ],
-          "store_path": "/nix/store/nlgx1mm1gr7xsgxxjwbrnhw4dw3vnw9d-cosign-3.1.3"
+          "store_path": "/nix/store/af0iyqsxpaxkax3d7abm1j18n42aqnzq-cosign-3.1.6"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/xcq1v874g2kffppngv0rk5dmrbs39y77-cosign-3.1.3",
+              "path": "/nix/store/zhblcgqd3xpqygzad47wkjamhlysmkmh-cosign-3.1.6",
               "default": true
             }
           ],
-          "store_path": "/nix/store/xcq1v874g2kffppngv0rk5dmrbs39y77-cosign-3.1.3"
+          "store_path": "/nix/store/zhblcgqd3xpqygzad47wkjamhlysmkmh-cosign-3.1.6"
         }
       }
     },
