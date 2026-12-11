@@ -263,8 +263,8 @@
       }
     },
     "github:NixOS/nixpkgs/nixpkgs-unstable": {
-      "last_modified": "2026-11-29T13:33:18Z",
-      "resolved": "github:NixOS/nixpkgs/d9479961b0aad699cf4ab2f6b5b4d8751dabeaea?lastModified=1795959198&narHash=sha256-HunDlGCH5bjca3BHwRWYAEysLtHazGhqteeKXWH04Pk%3D"
+      "last_modified": "2026-12-08T14:15:20Z",
+      "resolved": "github:NixOS/nixpkgs/9215894a320ddc5c43b6bae70a5aee66b7fe061a?lastModified=1796739320&narHash=sha256-rBwpUr767wnbGsb%2F7X%2BEfDzkbY%2F%2FHPduw1gSK2M5jGI%3D"
     },
     "go-task@3.53.1": {
       "last_modified": "2026-11-28T20:25:06Z",
