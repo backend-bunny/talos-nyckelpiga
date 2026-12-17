@@ -1,41 +1,41 @@
 {
   "lockfile_version": "1",
   "packages": {
-    "apko@1.2.37": {
-      "last_modified": "2026-11-28T20:25:06Z",
-      "resolved": "github:NixOS/nixpkgs/9de57ddbd4f8f6001f08020a2db0187e2e499888#apko",
+    "apko@1.5.13": {
+      "last_modified": "2026-12-15T06:00:05Z",
+      "resolved": "github:NixOS/nixpkgs/082643466abda56ec087bdb1279e1e1777d9c5ca#apko",
       "source": "devbox-search",
-      "version": "1.2.37",
+      "version": "1.5.13",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/fz5zqr56vk3h5fbji2zmljminy14nbvk-apko-1.2.37",
+              "path": "/nix/store/rq8s78nyby4y5x6cxnljx600anl4xhdy-apko-1.5.13",
               "default": true
             }
           ],
-          "store_path": "/nix/store/fz5zqr56vk3h5fbji2zmljminy14nbvk-apko-1.2.37"
+          "store_path": "/nix/store/rq8s78nyby4y5x6cxnljx600anl4xhdy-apko-1.5.13"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/m87chjvfi7z9mn2cf370mqz8dpisgvdp-apko-1.2.37",
+              "path": "/nix/store/z8q42i95z14y5h9chhnqf726qqm7nx1y-apko-1.5.13",
               "default": true
             }
           ],
-          "store_path": "/nix/store/m87chjvfi7z9mn2cf370mqz8dpisgvdp-apko-1.2.37"
+          "store_path": "/nix/store/z8q42i95z14y5h9chhnqf726qqm7nx1y-apko-1.5.13"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/nkkkvb906cg260zv8pdgl6gd30d8hiqk-apko-1.2.37",
+              "path": "/nix/store/ya51qhrcjldgliibssxq48bilb9ikypw-apko-1.5.13",
               "default": true
             }
           ],
-          "store_path": "/nix/store/nkkkvb906cg260zv8pdgl6gd30d8hiqk-apko-1.2.37"
+          "store_path": "/nix/store/ya51qhrcjldgliibssxq48bilb9ikypw-apko-1.5.13"
         }
       }
     },
