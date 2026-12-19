@@ -66,8 +66,9 @@ Build rules (as in container-dropshipping):
   pass the server's `--check-config` (`hack/chart-test.sh`). Never put TLS
   keys, tokens or OpenBao credentials into chart values: the chart only
   references existing Secrets.
-- **x86_64 only** for now. Adding aarch64: `ARCHS` in `hack/lib.sh` and
-  `archs` in `apko.yaml`.
+- **x86_64 and aarch64.** Build and smoke-test on native runners, then
+  assemble both tested packages into one index. `IMAGE_ARCHS` selects a
+  native build; publishing defaults to both. Keep both SBOM attestations.
 - **Never push to `main` directly.** Branch, PR, `ci-ok` green.
 
 ## Layout

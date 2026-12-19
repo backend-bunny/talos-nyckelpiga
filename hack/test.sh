@@ -8,10 +8,22 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source hack/lib.sh
 
-# apko may suffix the tag (e.g. ":build-amd64"), so use the name docker reports.
-image=$(docker load --input out/image.tar | sed -n 's/^Loaded image: //p' | head -n1)
-if [[ -z $image ]]; then
-  echo "FAIL: docker load reported no image for out/image.tar" >&2
+# Test each image on its native runner, never silently select one from an index.
+loaded=$(docker load --input out/image.tar)
+mapfile -t images < <(sed -n 's/^Loaded image: //p' <<< "$loaded")
+if [[ ${#images[@]} != 1 ]]; then
+  echo "FAIL: expected one native image in out/image.tar, got ${#images[@]}" >&2
+  exit 1
+fi
+image=${images[0]}
+case "$(uname -m)" in
+  x86_64) platform=linux/amd64 ;;
+  aarch64) platform=linux/arm64 ;;
+  *) echo "FAIL: unsupported native architecture" >&2; exit 1 ;;
+esac
+got_platform=$(docker image inspect --format '{{.Os}}/{{.Architecture}}' "$image")
+if [[ $got_platform != "$platform" ]]; then
+  echo "FAIL: image platform is $got_platform, want $platform" >&2
   exit 1
 fi
 echo "testing $image"

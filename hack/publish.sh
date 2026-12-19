@@ -22,9 +22,10 @@ fi
 
 # SBOMs come from hack/build.sh and are attached with cosign, not by apko.
 mapfile -t annotations < <(version_annotation)
+package_keyring
 apko publish apko.yaml "${refs[@]}" \
   --arch "$(apko_archs)" --lockfile out/build.lock.json \
-  --keyring-append out/melange.rsa.pub "${annotations[@]}" \
+  "${PACKAGE_KEYRING[@]}" "${annotations[@]}" \
   --sbom=false --image-refs out/image-refs
 
 # The tags point at an image index. apko's --image-refs lists the per-arch

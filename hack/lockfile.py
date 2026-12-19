@@ -12,8 +12,8 @@ apko installs exactly the packages listed in the lockfile and silently drops
 any config package missing from it, so `merge` is also where drift between
 apko.yaml and its lock is caught.
 
-  lockfile.py strip FRESH OUT
-      Drop local packages from a fresh `apko lock` output (committed lock).
+  lockfile.py strip FRESH OUT [CONFIG]
+      Drop local packages; optionally bind a runtime-only lock to CONFIG.
   lockfile.py merge COMMITTED FRESH CONFIG OUT
       Write a build lock: FRESH's local packages + COMMITTED's Wolfi packages.
       Fails if CONFIG changed since COMMITTED was generated, or if the set of
@@ -55,11 +55,16 @@ def key(pkg):
     return (pkg["name"], pkg["architecture"])
 
 
-def strip(fresh_path, out_path):
+def strip(fresh_path, out_path, config_path=None):
     lock = load(fresh_path)
     lock["contents"]["packages"] = [
         p for p in lock["contents"]["packages"] if not is_local(p)
     ]
+    if config_path is not None:
+        lock["config"] = {
+            "name": str(config_path),
+            "checksum": config_checksum(config_path),
+        }
     dump(lock, out_path)
 
 
@@ -71,7 +76,11 @@ def merge(committed_path, fresh_path, config_path, out_path):
     if committed["config"]["checksum"] != config_checksum(config_path):
         sys.exit(f"error: {config_path} changed since its lock was generated; {hint}")
 
-    pinned = {key(p): p for p in committed["contents"]["packages"]}
+    arches = {p["architecture"] for p in fresh["contents"]["packages"]}
+    pinned = {
+        key(p): p for p in committed["contents"]["packages"]
+        if p["architecture"] in arches
+    }
     wanted = {key(p) for p in fresh["contents"]["packages"] if not is_local(p)}
     missing = sorted(wanted - pinned.keys())
     extra = sorted(pinned.keys() - wanted)
@@ -124,7 +133,7 @@ def version(lock_path, name):
 
 if __name__ == "__main__":
     cmd, args = sys.argv[1], sys.argv[2:]
-    if cmd == "strip" and len(args) == 2:
+    if cmd == "strip" and len(args) in (2, 3):
         strip(*args)
     elif cmd == "merge" and len(args) == 4:
         merge(*args)
