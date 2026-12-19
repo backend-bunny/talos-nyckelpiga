@@ -2,6 +2,19 @@
 
 Newest first. Format: `## [YYYY-MM-DD] <kind> | <subject>`.
 
+## [2026-12-19] change | rustls provider: ring → aws-lc-rs (post-quantum)
+
+- rustls 0.23.48 deprecated the ring provider (no post-quantum), which failed
+  the Renovate crate bump under clippy `-D warnings`. Rather than allow the
+  deprecation, switched rustls, tokio-rustls, rcgen and tonic (tests) to
+  aws-lc-rs, which offers `X25519MLKEM768`; the maintainer approved the new
+  crate. Seal carries the plaintext disk key, so this protects recorded
+  handshakes against harvest-now-decrypt-later.
+- cmake is not needed: aws-lc-sys builds with `cc` on supported Linux
+  targets. Verified in the static musl melange build + Docker smoke test.
+- `hack/notices.py` now uses `cargo tree` to pick linked crates (metadata
+  still listed ring). Added `provider_offers_post_quantum_key_exchange`.
+
 ## [2026-12-19] add | native ARM64 images
 
 - CI and releases build and smoke-test x86_64 and aarch64 on native GitHub

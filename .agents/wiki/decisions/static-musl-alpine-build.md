@@ -40,3 +40,6 @@ maintainer on 2026-10-31.
 - musl's allocator is slower than glibc's, which doesn't matter at a few
   requests per boot.
 - DNS: musl's resolver reads `/etc/resolv.conf` directly, which works in pods.
+- aws-lc-sys (TLS crypto) is compiled from C and assembly by the `cc` crate
+  with Alpine's gcc (`build-base`); no cmake, perl or bindgen. It is linked
+  statically, so the image still has no ELF interpreter.

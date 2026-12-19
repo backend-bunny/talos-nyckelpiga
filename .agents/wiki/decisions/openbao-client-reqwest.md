@@ -10,7 +10,7 @@ date: 2026-11-06
 ## Decision
 
 Talk to the OpenBao HTTP API with `reqwest` 0.13 (`rustls-no-provider` +
-our own rustls `ClientConfig` with ring, `tls_backend_preconfigured`).
+our own rustls `ClientConfig` with aws-lc-rs, `tls_backend_preconfigured`).
 No `json` feature: bodies are serialised with serde_json.
 
 HTTP is allowed with a prominent startup warning; the configured URL is never
