@@ -44,7 +44,7 @@ const MAX_CONNECTION_AGE: Duration = Duration::from_secs(300);
 const CLIENT_PREFACE_LEN: usize = 24;
 
 pub fn provider() -> Arc<CryptoProvider> {
-    Arc::new(rustls::crypto::ring::default_provider())
+    Arc::new(rustls::crypto::aws_lc_rs::default_provider())
 }
 
 /// All certificates in a PEM bundle; fails if there are none.
@@ -315,6 +315,17 @@ mod tests {
             .with_no_client_auth();
         client.alpn_protocols = vec![b"h2".to_vec()];
         (server, tokio_rustls::TlsConnector::from(Arc::new(client)))
+    }
+
+    // Talos sends the plaintext disk key in Seal, so a recorded handshake must
+    // not be decryptable later: the provider has to offer hybrid ML-KEM.
+    #[test]
+    fn provider_offers_post_quantum_key_exchange() {
+        let groups: Vec<_> = provider().kx_groups.iter().map(|g| g.name()).collect();
+        assert!(
+            groups.contains(&rustls::NamedGroup::X25519MLKEM768),
+            "{groups:?}"
+        );
     }
 
     #[tokio::test]

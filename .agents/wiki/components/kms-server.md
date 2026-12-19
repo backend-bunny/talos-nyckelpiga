@@ -56,7 +56,7 @@ same AAD.
 
 ## OpenBao client (`src/bao.rs`)
 
-Plain reqwest + rustls (ring), see [[decisions/openbao-client-reqwest]].
+Plain reqwest + rustls (aws-lc-rs), see [[decisions/openbao-client-reqwest]].
 
 - TLS roots: `openbao.ca_cert` only, else `$SSL_CERT_FILE`, else
   `/etc/ssl/certs/ca-certificates.crt` (Wolfi's `ca-certificates-bundle`).

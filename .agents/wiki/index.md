@@ -17,7 +17,7 @@ the top of [log.md](log.md)).
 
 | Page | Summary |
 |------|---------|
-| [decisions/rust-tonic.md](decisions/rust-tonic.md) | Rust + tonic/prost, rustls with ring; approved crate set |
+| [decisions/rust-tonic.md](decisions/rust-tonic.md) | Rust + tonic/prost, rustls with aws-lc-rs (post-quantum); approved crate set |
 | [decisions/openbao-client-reqwest.md](decisions/openbao-client-reqwest.md) | Plain reqwest: status mapping, HTTP warning, redirect refusal, CA/pool hot reload and secret ownership |
 | [decisions/per-node-transit-keys.md](decisions/per-node-transit-keys.md) | One key per node, ciphertext verbatim, UUID as AAD, no auto-create |
 | [decisions/tls-reload.md](decisions/tls-reload.md) | Reloading rustls cert resolver (polling) instead of exit-and-restart |
