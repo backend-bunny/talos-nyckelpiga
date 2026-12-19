@@ -43,6 +43,10 @@ const MAX_CONNECTION_AGE: Duration = Duration::from_secs(300);
 // validates its contents; we bound how long it may take to arrive.
 const CLIENT_PREFACE_LEN: usize = 24;
 
+// rustls 0.23.48 deprecated this because ring has no post-quantum key
+// exchange. We stay on ring on purpose (no C toolchain in the static musl
+// build, see the rust-tonic wiki decision).
+#[allow(deprecated)]
 pub fn provider() -> Arc<CryptoProvider> {
     Arc::new(rustls::crypto::ring::default_provider())
 }

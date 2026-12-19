@@ -19,6 +19,11 @@ devbox / the build environment), tokio, rustls with the **ring** provider
 everywhere (reqwest, server TLS). That avoids aws-lc-rs's cmake/C toolchain
 in the static musl build.
 
+rustls 0.23.48 deprecated `rustls::crypto::ring::default_provider` ("no
+support for post-quantum algorithms"). We keep ring and `#[allow(deprecated)]`
+it in `tls::provider` (2026-12-19). Revisit (maintainer OK needed for
+aws-lc-rs) if post-quantum key exchange becomes a requirement.
+
 ## Why
 
 - Memory safety, `zeroize` for owned secrets, and a single static binary

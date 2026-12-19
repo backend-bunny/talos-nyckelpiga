@@ -2,6 +2,12 @@
 
 Newest first. Format: `## [YYYY-MM-DD] <kind> | <subject>`.
 
+## [2026-12-19] fix | rustls 0.23.49 ring provider deprecation
+
+- The Renovate crate bump failed clippy `-D warnings`: rustls deprecated
+  `crypto::ring::default_provider` (no post-quantum support). Kept ring,
+  allowed the deprecation in `tls::provider`; see decisions/rust-tonic.md.
+
 ## [2026-12-19] add | native ARM64 images
 
 - CI and releases build and smoke-test x86_64 and aarch64 on native GitHub
