@@ -1,8 +1,13 @@
 # Shared by the hack/*.sh scripts (sourced; cwd is the repo root).
 
-# Image architectures. Adding aarch64: append it here and to apko.yaml's
-# `archs`, and build the melange package for it (see build_package).
-ARCHS=(x86_64)
+# Native CI jobs select one architecture; assembly and publishing use both.
+read -r -a ARCHS <<< "${IMAGE_ARCHS:-x86_64 aarch64}"
+for arch in "${ARCHS[@]}"; do
+  case "$arch" in
+    x86_64|aarch64) ;;
+    *) echo "error: unsupported image architecture: $arch" >&2; exit 1 ;;
+  esac
+done
 REGISTRY=${REGISTRY:-ghcr.io/backend-bunny}
 IMAGE=$REGISTRY/talos-nyckelpiga
 MELANGE_RUNNER=${MELANGE_RUNNER:-bubblewrap}
@@ -63,10 +68,17 @@ TOML
 # removes.
 build_package() {
   local tmp=$1 pub=$2 mode=${3:-test} arch
+  for arch in "${ARCHS[@]}"; do
+    if [[ $arch != "$(uname -m)" ]]; then
+      echo "error: native package build requires IMAGE_ARCHS=$(uname -m); assemble both with hack/build.sh --from-packages" >&2
+      return 1
+    fi
+  done
   rm -rf packages
   local key=$tmp/keygen src=$tmp/src
+  local signing=$key/melange-${ARCHS[0]}.rsa
   mkdir -p "$key"
-  (cd "$key" && melange keygen >/dev/null)
+  melange keygen "$signing" >/dev/null
   export_source "$src"
   vendor_crates "$src"
   mkdir -p "$CACHE_DIR/melange" "$CACHE_DIR/apk"
@@ -75,9 +87,9 @@ build_package() {
       --arch "$arch" --runner "$MELANGE_RUNNER" --source-dir "$src" \
       --cache-dir "$CACHE_DIR/melange" --apk-cache-dir "$CACHE_DIR/apk" \
       --git-repo-url "$REPO_URL" --namespace backend-bunny \
-      --signing-key "$key/melange.rsa" --out-dir packages
+      --signing-key "$signing" --out-dir packages
   done
-  cp "$key/melange.rsa.pub" "$pub"
+  cp "$signing.pub" "$pub"
   rm -rf "$key"
 
   if [[ $mode != notest ]]; then
@@ -99,6 +111,19 @@ apko_archs() {
 
 # `apko lock` against the current ./packages, written to $2.
 fresh_lock() {
-  local pub=$1 out=$2
-  apko lock apko.yaml --arch "$(apko_archs)" --keyring-append "$pub" --output "$out"
+  local out=$1
+  apko lock apko.yaml --arch "$(apko_archs)" "${PACKAGE_KEYRING[@]}" --output "$out"
+}
+
+package_keyring() {
+  local arch pub
+  PACKAGE_KEYRING=()
+  for arch in "${ARCHS[@]}"; do
+    pub=packages/melange-$arch.rsa.pub
+    if [[ ! -f $pub || ! -f packages/$arch/APKINDEX.tar.gz ]]; then
+      echo "error: missing package index or public key for $arch" >&2
+      return 1
+    fi
+    PACKAGE_KEYRING+=(--keyring-append "$pub")
+  done
 }
