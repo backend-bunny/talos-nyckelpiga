@@ -181,10 +181,14 @@ and NetworkPolicy. See [`charts/talos-nyckelpiga/README.md`](charts/talos-nyckel
 Dockerfile): a fully static binary on a distroless Wolfi base, running as
 UID 65532, with no shell or package manager.
 
+- Platforms: **linux/amd64 and linux/arm64**, built and tested on native
+  GitHub runners. Both are shipped under the same tags and index digest;
+  Kubernetes selects the matching image automatically.
 - Tags: the release version (e.g. `0.1.0`) and an immutable `sha-<short>`.
   **Pin by digest.**
 - Every published index digest is signed keylessly with cosign (GitHub
-  OIDC), with SPDX SBOM, build provenance and crate license notices as
+  OIDC), with an SPDX SBOM for each architecture, build provenance and
+  crate license notices covering both architectures as
   attestations:
 
 ```sh
@@ -205,11 +209,20 @@ direnv with the committed `.envrc`).
 ```sh
 task check          # fmt, clippy -D warnings, unit + OpenBao integration tests
 task chart          # helm lint, kubeconform, golden files, config check
-task image:test     # melange + apko build, then a Docker smoke test
-task lock           # regenerate apko.lock.json
+task image:test     # native melange + apko build, then a Docker smoke test
+task lock           # regenerate apko.lock.json for both architectures
 ```
 
 The integration tests start a real `bao server -dev`.
+
+Local image builds default to the host architecture. CI sets `IMAGE_ARCHS`
+to `x86_64` or `aarch64` on the corresponding native runner. After downloading
+both jobs' `packages/` artifacts (including their ephemeral public keys),
+`hack/build.sh --from-packages` assembles the multi-architecture image without
+recompiling. `hack/publish.sh` defaults to both architectures; use
+`IMAGE_ARCHS=$(uname -m)` only for an intentionally single-platform local push.
+`task lock` resolves Wolfi packages for both architectures without needing
+an ARM64 machine.
 
 ### Releases
 

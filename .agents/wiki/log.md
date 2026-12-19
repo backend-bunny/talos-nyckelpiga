@@ -2,6 +2,20 @@
 
 Newest first. Format: `## [YYYY-MM-DD] <kind> | <subject>`.
 
+## [2026-12-19] add | native ARM64 images
+
+- CI and releases build and smoke-test x86_64 and aarch64 on native GitHub
+  runners, then assemble their tested APKs into one amd64/arm64 index.
+  Publishing permissions remain confined to the release publish job.
+- Pass both architecture-named ephemeral public keys to apko, attest both
+  SPDX SBOMs, and union architecture-specific crate notices. Private keys
+  are deleted before any artifact upload; caches are architecture-scoped.
+- Regenerated the Wolfi-only lock for both platforms (CA bundle now
+  `20261118-r0`). `task lock` needs no foreign execution; native builds use
+  their subset of the shared lock and assembly requires both package sets.
+- Added lock/notices regressions and explicit native-platform smoke checks;
+  documented local native builds and multi-platform assembly.
+
 ## [2026-11-06] add | hot-reload the OpenBao CA bundle
 
 - The selected CA bundle now uses the existing content poller and reload

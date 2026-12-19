@@ -35,6 +35,6 @@ accounts:
 entrypoint:
   command: /usr/bin/talos-nyckelpiga
 
-# Add aarch64 here (and ARCHS in hack/lib.sh) when a consumer needs it.
 archs:
   - x86_64
+  - aarch64

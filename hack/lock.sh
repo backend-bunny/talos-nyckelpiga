@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
-# Regenerate apko.lock.json against today's Wolfi index. The melange package
-# is built first so apko can resolve its dependencies, then dropped from the
-# committed lock (see hack/lockfile.py).
+# Regenerate the Wolfi-only lock for both architectures without executing
+# foreign binaries. Our static @local package has no runtime dependencies;
+# build.sh's merge rejects any new dependencies absent from this lock.
 # Usage: hack/lock.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source hack/lib.sh
+ARCHS=(x86_64 aarch64)
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-build_package "$tmp" "$tmp/melange.rsa.pub" notest
-fresh_lock "$tmp/melange.rsa.pub" "$tmp/fresh.lock.json"
-python3 hack/lockfile.py strip "$tmp/fresh.lock.json" apko.lock.json
+sed '/^[[:space:]]*- .*@local/d' apko.yaml > "$tmp/runtime.yaml"
+apko lock "$tmp/runtime.yaml" --arch "$(apko_archs)" --output "$tmp/fresh.lock.json"
+python3 hack/lockfile.py strip "$tmp/fresh.lock.json" apko.lock.json apko.yaml
 echo "wrote apko.lock.json"

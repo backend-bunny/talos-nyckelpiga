@@ -39,7 +39,7 @@ tasks:
     cmd: UPDATE_GOLDEN=1 hack/chart-test.sh
 
   image:
-    desc: "melange build + test, then apko build from the lock (out/image.tar)"
+    desc: "Native melange build + test, then apko build from the lock (out/image.tar)"
     preconditions: *image-preconditions
     cmd: hack/build.sh
 
@@ -59,8 +59,10 @@ tasks:
       - DRY_RUN=1 hack/publish.sh
 
   lock:
-    desc: Regenerate apko.lock.json against today's Wolfi index
-    preconditions: *image-preconditions
+    desc: Regenerate the Wolfi lock for x86_64 and aarch64 (no package build needed)
+    preconditions:
+      - sh: command -v apko && command -v python3
+        msg: "apko/python3 not on PATH: run inside `devbox shell`"
     cmd: hack/lock.sh
 
   clean:

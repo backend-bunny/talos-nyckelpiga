@@ -31,5 +31,5 @@ runs:
           ~/.cargo/git
           target
           .cache
-        key: build-${{ hashFiles('Cargo.lock', 'melange.yaml', 'apko.lock.json', 'devbox.lock') }}
-        restore-keys: build-
+        key: build-${{ runner.arch }}-${{ hashFiles('Cargo.lock', 'melange.yaml', 'apko.lock.json', 'devbox.lock') }}
+        restore-keys: build-${{ runner.arch }}-

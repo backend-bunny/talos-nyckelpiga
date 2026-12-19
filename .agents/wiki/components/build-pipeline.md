@@ -2,7 +2,7 @@
 title: Build pipeline
 category: component
 tags: [devbox, melange, apko, ci, cosign, release]
-date: 2026-10-31
+date: 2026-12-19
 ---
 
 # Build pipeline
@@ -22,15 +22,16 @@ See [[decisions/melange-apko-devbox]].
 | Script | Does |
 |---|---|
 | `cargo-check.sh` | `cargo fmt --check`, clippy `-D warnings`, `cargo test` with `NYCKELPIGA_REQUIRE_BAO=1` (a missing `bao` fails instead of skipping) |
-| `build.sh` | version check → export source (`git ls-files`, regular files only) → `cargo vendor --locked` → ephemeral melange key → melange build + test → `apko lock` + `lockfile.py merge` → `apko build --lockfile` → `notices.py` |
-| `test.sh` | Docker: uid 65532, OCI labels, `--version`, no `/bin/sh`, then a real run with a throwaway cert: `/healthz` 200, `/readyz` 503 (no OpenBao), grpcurl `Seal` for an unknown node → `PermissionDenied`, and an audit line |
+| `build.sh` | native build: version check → export source → `cargo vendor --locked` → ephemeral melange key → melange build + test → `apko lock` + `lockfile.py merge` → `apko build --lockfile` → `notices.py`; `--from-packages` skips compilation and assembles both native artifacts |
+| `test.sh` | Docker: exactly one image matching the native platform, uid 65532, OCI labels, `--version`, no `/bin/sh`, then a real run with a throwaway cert: `/healthz` 200, `/readyz` 503 (no OpenBao), grpcurl `Seal` for an unknown node → `PermissionDenied`, and an audit line |
 | `publish.sh` | `apko publish` with the build lock; resolves the **index** digest into `out/digest` |
-| `lock.sh` | build the APK, `apko lock`, strip `@local` → `apko.lock.json` |
+| `lock.sh` | remove `@local` package/repository lines from a temporary config → `apko lock` for both architectures → bind checksum to the original config → `apko.lock.json`; no compilation or emulation |
 | `check-version.sh [tag]` | `melange.yaml` version = chart `version` = `appVersion` = `Cargo.toml` version (= tag) |
 | `chart-test.sh` | Helm chart checks, see [[components/helm-chart]] |
 | `chart-publish.sh` | package the chart with `image.digest` = `out/digest`, `helm push` to `oci://ghcr.io/backend-bunny/charts`, write `out/chart-digest` |
 | `lockfile.py` | copied from container-dropshipping: strip/merge/diff |
-| `notices.py` | crates linked into the binary (cargo metadata, normal deps, musl target) with license + notice files → `out/notices.{json,md}` |
+| `notices.py` | union of crates linked into both binaries (cargo metadata, normal deps, both musl targets), deduplicated by package ID, with license + notice files → `out/notices.{json,md}` |
+| `test_pipeline.py` | regressions for native lock subsets, missing ARM64 runtime packages, config checksums and ARM-only crate notices |
 
 ## melange (`melange.yaml`)
 
@@ -42,7 +43,7 @@ See [[decisions/melange-apko-devbox]].
   build is offline**, so a melange sandbox without network (local bwrap,
   air-gapped) works, and cargo verifies every crate against `Cargo.lock`.
 - `RUSTFLAGS=-C target-feature=+crt-static`, `--target
-  x86_64-alpine-linux-musl` (so proc macros and build scripts stay
+  $(uname -m)-alpine-linux-musl` (so proc macros and build scripts stay
   dynamic). Built with `cargo auditable`, so scanners can read the crate list
   from the binary.
 - `melange test` asserts `--version` and **no ELF interpreter** (static). It
@@ -54,7 +55,7 @@ See [[decisions/melange-apko-devbox]].
 
 `talos-nyckelpiga@local` + `ca-certificates-bundle` (pulls
 `wolfi-baselayout`). Entrypoint `/usr/bin/talos-nyckelpiga`, run-as 65532,
-OCI annotations, `archs: [x86_64]`. About 3.4 MB.
+OCI annotations, `archs: [x86_64, aarch64]` (OCI `linux/amd64`, `linux/arm64`).
 
 ### Lockfile
 
@@ -63,6 +64,12 @@ Same scheme as container-dropshipping
 holds **Wolfi packages only**. The `@local` APK's control hash changes on
 every commit, so `lockfile.py merge` adds it at build time and fails if
 `apko.yaml` changed without a relock or the resolved Wolfi set drifted.
+
+Native builds merge only their architecture's pinned entries; assembly
+requires both architectures. `task lock` always resolves both, even when
+`IMAGE_ARCHS` is set. The temporary runtime config omits `@local` because the
+static APK has no runtime dependencies. If that changes, the build-time
+merge rejects dependencies not present in the committed lock.
 
 **No lock-refresh workflow (decided 2026-10-31).** The runtime lock is
 `wolfi-baselayout` + `ca-certificates-bundle`: data only, no code that a
@@ -79,18 +86,24 @@ code packages or publishes on merge.
   every commit subject.
 - `rust`: `hack/cargo-check.sh` (includes the OpenBao integration test).
 - `chart`: `hack/chart-test.sh` and a package dry run.
-- `image`: build, crate-license summary, `hack/test.sh`, publish dry run.
+- `image-native`: matrix on `ubuntu-26.04` (`x86_64`) and `ubuntu-26.04-arm`
+  (`aarch64`), each with `IMAGE_ARCHS` set: build, license summary, native
+  `hack/test.sh`, upload `packages/` with a one-day retention.
+- `image`: download both package artifacts, focused pipeline regressions,
+  `hack/build.sh --from-packages`, publish dry run. A failed native job
+  prevents assembly and fails `ci-ok`.
 - `ci-ok`: the single required check.
 
 `.github/workflows/release-please.yml` (push to main): see Releasing below.
 
 `.github/workflows/release.yml` (`workflow_call` from release-please, or
 `workflow_dispatch` with an existing tag to retry): checks out the tag,
-tag/version check, Rust and chart checks,
-build, test, then with `packages: write`, `id-token: write` and
+tag/version check, native build/test matrix with read-only permissions, then
+assembly after both pass, Rust and chart checks. Only the publish job has
+`packages: write`, `id-token: write` and
 `attestations: write`: `hack/publish.sh` (`PUBLISH_VERSION=1` → tags
 `X.Y.Z` + `sha-<short>`), `cosign sign` on the index digest, `cosign attest`
-of the SPDX SBOM and the notices (`https://github.com/backend-bunny/talos-nyckelpiga/notices/v1`),
+of both architecture SPDX SBOMs and the combined notices (`https://github.com/backend-bunny/talos-nyckelpiga/notices/v1`),
 and `actions/attest-build-provenance`. Then the chart: `helm registry
 login` with `GITHUB_TOKEN`, `hack/chart-publish.sh`, `cosign sign` on the
 chart digest. Finally the image/chart digests and `cosign verify` commands
@@ -98,7 +111,17 @@ are appended to the GitHub Release notes (`contents: write`).
 
 Caches (`setup-tools`): `~/.cargo/registry`, `~/.cargo/git`, `target`, and
 `.cache` (melange APK cache + release target), keyed on `Cargo.lock`,
-`melange.yaml`, `apko.lock.json` and `devbox.lock`.
+`melange.yaml`, `apko.lock.json`, `devbox.lock` and runner architecture, so
+native target caches never cross architectures.
+
+Local `task image:test` defaults to the host architecture. Both CI matrices
+use native runners (standard ARM64 runners are free for public repositories,
+see [GitHub's runner reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)).
+Assembly verifies both package indexes and public keys are present, then
+passes both keys to apko. Keys are generated with architecture-specific
+basenames, which must match the names embedded in APK signatures; only their
+public halves are uploaded. The chart continues to pin the shared index
+digest, letting Kubernetes choose the native platform.
 
 ## Releasing
 
