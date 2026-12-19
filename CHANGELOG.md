@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.4.0](https://github.com/backend-bunny/talos-nyckelpiga/compare/v0.3.2...v0.4.0) (2026-12-19)
+
+
+### Features
+
+* **image:** ship linux/arm64 images ([#49](https://github.com/backend-bunny/talos-nyckelpiga/issues/49)) ([bd3d87b](https://github.com/backend-bunny/talos-nyckelpiga/commit/bd3d87bf2798787e4b2bad82bdfcc1527f006f01))
+* **tls:** switch rustls provider from ring to aws-lc-rs ([#52](https://github.com/backend-bunny/talos-nyckelpiga/issues/52)) ([9b8cb11](https://github.com/backend-bunny/talos-nyckelpiga/commit/9b8cb113d9078ac47f6b93c774a8af5b75572012))
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#29](https://github.com/backend-bunny/talos-nyckelpiga/issues/29)) ([398b997](https://github.com/backend-bunny/talos-nyckelpiga/commit/398b99726771fc98b3b5486497714ca297a8270b))
+* **deps:** lock file maintenance ([#30](https://github.com/backend-bunny/talos-nyckelpiga/issues/30)) ([99ba4e0](https://github.com/backend-bunny/talos-nyckelpiga/commit/99ba4e00f82bacf592cc91d0db8005e58c16cad4))
+* **deps:** lock file maintenance ([#37](https://github.com/backend-bunny/talos-nyckelpiga/issues/37)) ([f3a0e0c](https://github.com/backend-bunny/talos-nyckelpiga/commit/f3a0e0cad2649864d01862ca45480e0fd0b1fe2b))
+* **deps:** lock file maintenance ([#39](https://github.com/backend-bunny/talos-nyckelpiga/issues/39)) ([c595fa3](https://github.com/backend-bunny/talos-nyckelpiga/commit/c595fa3bff1f01ad9838a5fbedda11034f8f6e4e))
+* **deps:** lock file maintenance ([#40](https://github.com/backend-bunny/talos-nyckelpiga/issues/40)) ([262995a](https://github.com/backend-bunny/talos-nyckelpiga/commit/262995a62a38312c006e90371c41e3743b543091))
+* **deps:** lock file maintenance ([#42](https://github.com/backend-bunny/talos-nyckelpiga/issues/42)) ([99d9aad](https://github.com/backend-bunny/talos-nyckelpiga/commit/99d9aad1bf7ff1ed318dd21076b3bc1e26fee667))
+* **deps:** lock file maintenance ([#43](https://github.com/backend-bunny/talos-nyckelpiga/issues/43)) ([1ab509a](https://github.com/backend-bunny/talos-nyckelpiga/commit/1ab509a6aa0db13a505aa27401d926fa03be0b2b))
+* **deps:** lock file maintenance ([#46](https://github.com/backend-bunny/talos-nyckelpiga/issues/46)) ([64c4f89](https://github.com/backend-bunny/talos-nyckelpiga/commit/64c4f8949224a871d18955b120caf43c2f931bed))
+* **deps:** update dependency apko to v1.5.13 ([#47](https://github.com/backend-bunny/talos-nyckelpiga/issues/47)) ([c0ed490](https://github.com/backend-bunny/talos-nyckelpiga/commit/c0ed490a7f9a544cc4624c3df652242ff943819d))
+* **deps:** update dependency cosign to v3.1.6 ([#38](https://github.com/backend-bunny/talos-nyckelpiga/issues/38)) ([9b8cf74](https://github.com/backend-bunny/talos-nyckelpiga/commit/9b8cf74898dbb6c4c863b70773aca810d1b07e02))
+* **deps:** update dependency kubernetes-helm to v4.3.2 ([#32](https://github.com/backend-bunny/talos-nyckelpiga/issues/32)) ([b887d02](https://github.com/backend-bunny/talos-nyckelpiga/commit/b887d02c667a356cb20e21fbb2ae2a6cf32075ef))
+* **deps:** update dependency kubernetes-helm to v4.3.3 ([#45](https://github.com/backend-bunny/talos-nyckelpiga/issues/45)) ([f90e25e](https://github.com/backend-bunny/talos-nyckelpiga/commit/f90e25ef3613d353046974ef5f523878cc9c363b))
+* **deps:** update dependency openbao to v2.7.3 ([#36](https://github.com/backend-bunny/talos-nyckelpiga/issues/36)) ([132af43](https://github.com/backend-bunny/talos-nyckelpiga/commit/132af43c4793ff86b95dd5e2b1ffb7e49817839b))
+* **deps:** update rust crate clap to v4.6.9 ([#34](https://github.com/backend-bunny/talos-nyckelpiga/issues/34)) ([f2fe7ee](https://github.com/backend-bunny/talos-nyckelpiga/commit/f2fe7eeb2e8290ebce6ca4be6ca972c8e51a6e2f))
+* **deps:** update rust crates ([#31](https://github.com/backend-bunny/talos-nyckelpiga/issues/31)) ([525ad5b](https://github.com/backend-bunny/talos-nyckelpiga/commit/525ad5b737dc86ce840ae8a4150503412cde6daf))
+* **deps:** update rust crates ([#35](https://github.com/backend-bunny/talos-nyckelpiga/issues/35)) ([34fe6a4](https://github.com/backend-bunny/talos-nyckelpiga/commit/34fe6a4ff34e7cf1bf292d2ec3dfa85c9fcd224d))
+* **deps:** update rust crates ([#41](https://github.com/backend-bunny/talos-nyckelpiga/issues/41)) ([f345a76](https://github.com/backend-bunny/talos-nyckelpiga/commit/f345a768a87df9c86f92bf652c972b71410f9c8b))
+
 ## [0.3.2](https://github.com/backend-bunny/talos-nyckelpiga/compare/v0.3.1...v0.3.2) (2026-11-13)
 
 
