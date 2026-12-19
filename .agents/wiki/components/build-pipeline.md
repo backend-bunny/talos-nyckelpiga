@@ -30,7 +30,7 @@ See [[decisions/melange-apko-devbox]].
 | `chart-test.sh` | Helm chart checks, see [[components/helm-chart]] |
 | `chart-publish.sh` | package the chart with `image.digest` = `out/digest`, `helm push` to `oci://ghcr.io/backend-bunny/charts`, write `out/chart-digest` |
 | `lockfile.py` | copied from container-dropshipping: strip/merge/diff |
-| `notices.py` | union of crates linked into both binaries (cargo metadata, normal deps, both musl targets), deduplicated by package ID, with license + notice files → `out/notices.{json,md}` |
+| `notices.py` | union of crates linked into both binaries (`cargo tree` normal edges per musl target, since `cargo metadata` keeps unused optional edges such as webpki → ring; files from cargo metadata), deduplicated by package ID, with license + notice files → `out/notices.{json,md}` |
 | `test_pipeline.py` | regressions for native lock subsets, missing ARM64 runtime packages, config checksums and ARM-only crate notices |
 
 ## melange (`melange.yaml`)

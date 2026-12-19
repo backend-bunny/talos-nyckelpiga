@@ -33,16 +33,19 @@ def metadata(target):
     return json.loads(out)
 
 
-def linked_packages(meta):
-    nodes = {n["id"]: n for n in meta["resolve"]["nodes"]}
-    root = meta["resolve"]["root"]
-    seen, todo = {root}, [root]
-    while todo:
-        for dep in nodes[todo.pop()]["deps"]:
-            if any(k["kind"] is None for k in dep["dep_kinds"]) and dep["pkg"] not in seen:
-                seen.add(dep["pkg"])
-                todo.append(dep["pkg"])
-    return [p for p in meta["packages"] if p["id"] in seen]
+def linked_packages(meta, target):
+    # `cargo metadata`'s resolve graph keeps optional edges that no enabled
+    # feature uses (e.g. rustls-webpki -> ring), so ask the feature-aware
+    # `cargo tree` which crates are linked, and read their files from metadata.
+    tree = subprocess.run(
+        ["cargo", "tree", "--locked", "--target", target, "--edges", "normal",
+         "--prefix", "none", "--format", "{p}"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    linked = {(f[0], f[1].lstrip("v")) for f in map(str.split, tree.splitlines()) if len(f) > 1}
+    return [p for p in meta["packages"] if (p["name"], p["version"]) in linked]
 
 
 def notice_files(pkg):
@@ -61,7 +64,7 @@ def notice_files(pkg):
 def main(out_json, out_md, *targets):
     packages = {}
     for target in targets or TARGETS:
-        for pkg in linked_packages(metadata(target)):
+        for pkg in linked_packages(metadata(target), target):
             packages[pkg["id"]] = pkg
     crates = []
     for pkg in sorted(packages.values(), key=lambda p: (p["name"], p["version"])):
