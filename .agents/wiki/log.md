@@ -6,9 +6,10 @@ Newest first. Format: `## [YYYY-MM-DD] <kind> | <subject>`.
 
 - Added a global seven-day cooldown with strict internal checks to defer
   update branches while releases are too young.
-- Kept timestamp-less updates eligible and exempted weekly lockfile
-  maintenance to preserve existing automation; documented those gaps and
-  the lack of guaranteed age protection for Cargo-resolved transitive updates.
+- Kept timestamp-less updates eligible to preserve existing automation.
+- Enabled `minimumReleaseAgePackageManagerSync` with a Rust `1.100`
+  constraint, so Cargo applies the same cooldown to lockfile maintenance and
+  transitive crates.
 
 ## [2026-12-19] change | rustls provider: ring → aws-lc-rs (post-quantum)
 
