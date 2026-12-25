@@ -2,6 +2,15 @@
 
 Newest first. Format: `## [YYYY-MM-DD] <kind> | <subject>`.
 
+## [2026-12-25] change | Renovate minimum release age
+
+- Added a global seven-day cooldown with strict internal checks to defer
+  update branches while releases are too young.
+- Kept timestamp-less updates eligible to preserve existing automation.
+- Enabled `minimumReleaseAgePackageManagerSync` with a Rust `1.100`
+  constraint, so Cargo applies the same cooldown to lockfile maintenance and
+  transitive crates.
+
 ## [2026-12-19] change | rustls provider: ring → aws-lc-rs (post-quantum)
 
 - rustls 0.23.48 deprecated the ring provider (no post-quantum), which failed
