@@ -5,6 +5,13 @@
     "helpers:pinGitHubActionDigests",
     ":dependencyDashboard"
   ],
+  "minimumReleaseAge": "7 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "internalChecksFilter": "strict",
+  "minimumReleaseAgePackageManagerSync": true,
+  "constraints": {
+    "rust": "1.100"
+  },
   "customManagers": [
     {
       "customType": "regex",
