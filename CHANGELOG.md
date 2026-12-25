@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1](https://github.com/backend-bunny/talos-nyckelpiga/compare/v0.4.0...v0.4.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#54](https://github.com/backend-bunny/talos-nyckelpiga/issues/54)) ([87470e7](https://github.com/backend-bunny/talos-nyckelpiga/commit/87470e7726cd6df149f0784b3b17f186f1b7ddec))
+* **deps:** update build toolchain ([#55](https://github.com/backend-bunny/talos-nyckelpiga/issues/55)) ([7606c81](https://github.com/backend-bunny/talos-nyckelpiga/commit/7606c819a04138cb1dd98b3f42a6124ce808177b))
+
 ## [0.4.0](https://github.com/backend-bunny/talos-nyckelpiga/compare/v0.3.2...v0.4.0) (2026-12-19)
 
 
