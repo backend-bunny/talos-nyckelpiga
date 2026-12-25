@@ -2,6 +2,14 @@
 
 Newest first. Format: `## [YYYY-MM-DD] <kind> | <subject>`.
 
+## [2026-12-25] change | Renovate minimum release age
+
+- Added a global seven-day cooldown with strict internal checks to defer
+  update branches while releases are too young.
+- Kept timestamp-less updates eligible and exempted weekly lockfile
+  maintenance to preserve existing automation; documented those gaps and
+  the lack of guaranteed age protection for Cargo-resolved transitive updates.
+
 ## [2026-12-19] change | rustls provider: ring → aws-lc-rs (post-quantum)
 
 - rustls 0.23.48 deprecated the ring provider (no post-quantum), which failed

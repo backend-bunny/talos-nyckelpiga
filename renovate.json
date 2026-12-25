@@ -5,6 +5,9 @@
     "helpers:pinGitHubActionDigests",
     ":dependencyDashboard"
   ],
+  "minimumReleaseAge": "7 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "internalChecksFilter": "strict",
   "customManagers": [
     {
       "customType": "regex",
@@ -78,6 +81,7 @@
   ],
   "lockFileMaintenance": {
     "enabled": true,
+    "minimumReleaseAge": null,
     "schedule": [
       "before 6am on monday"
     ]

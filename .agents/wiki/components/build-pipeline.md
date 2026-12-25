@@ -2,7 +2,7 @@
 title: Build pipeline
 category: component
 tags: [devbox, melange, apko, ci, cosign, release]
-date: 2026-12-19
+date: 2026-12-25
 ---
 
 # Build pipeline
@@ -147,6 +147,22 @@ regenerated goldens.
 Retry a failed publish: run `release` by hand (`workflow_dispatch`) with
 the existing tag. That re-pushes the `X.Y.Z` tags with a new digest, so only
 do it if nothing was published, or bump with a `fix:` instead.
+
+## Dependency update cooldown
+
+`renovate.json` sets `minimumReleaseAge: "7 days"` globally to give
+researchers and scanners time to detect malicious releases before adoption.
+`internalChecksFilter: "strict"` defers update branches until the age check
+passes. Existing grouping, approval rules and schedules remain unchanged.
+
+`minimumReleaseAgeBehaviour: "timestamp-optional"` keeps updates eligible
+when their datasource supplies no release timestamp; these updates receive
+no age protection and Renovate reports a warning on the Dependency Dashboard.
+Weekly lockfile maintenance explicitly disables the age check because
+Renovate delegates resolution to Cargo and cannot validate those releases
+itself. Transitive dependencies resolved by Cargo are not guaranteed to meet
+the cooldown either. The delay reduces risk; it does not detect malware.
+See [Renovate's Minimum Release Age documentation](https://docs.renovatebot.com/key-concepts/minimum-release-age/).
 
 ## Gotchas
 
