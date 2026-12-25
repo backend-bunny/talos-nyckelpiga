@@ -11,7 +11,7 @@ the top of [log.md](log.md)).
 | [components/kms-server.md](components/kms-server.md) | The server: protocol, allowlist, OpenBao auth/renewal and redirect refusal, CA hot rotation, resource limits, TLS/reloads, cancellation-safe zeroization, metrics, tests |
 | [components/talos-kms-client.md](components/talos-kms-client.md) | How Talos v1.14.5 uses the KMS, from source: 32-byte key, lockToState, dialing (TLS roots, ALPN h2, timeouts), 30 s unseal retry, SMBIOS UUID |
 | [components/helm-chart.md](components/helm-chart.md) | Helm chart: resources, hostPort vs TLSRoute passthrough, mounts and reloads, rollout, tests, OCI publish/sign |
-| [components/build-pipeline.md](components/build-pipeline.md) | Native amd64/arm64 builds and smoke tests, multi-architecture assembly/signing, devbox, melange + apko, Wolfi lock, CI/release |
+| [components/build-pipeline.md](components/build-pipeline.md) | Native amd64/arm64 builds and smoke tests, multi-architecture assembly/signing, devbox, melange + apko, Wolfi lock, CI/release, Renovate seven-day cooldown and limits |
 
 ## Decisions
 

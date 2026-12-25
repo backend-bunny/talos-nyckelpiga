@@ -2,7 +2,7 @@
 title: Build pipeline
 category: component
 tags: [devbox, melange, apko, ci, cosign, release]
-date: 2026-12-19
+date: 2026-12-25
 ---
 
 # Build pipeline
@@ -147,6 +147,37 @@ regenerated goldens.
 Retry a failed publish: run `release` by hand (`workflow_dispatch`) with
 the existing tag. That re-pushes the `X.Y.Z` tags with a new digest, so only
 do it if nothing was published, or bump with a `fix:` instead.
+
+## Dependency update cooldown
+
+`renovate.json` sets `minimumReleaseAge: "7 days"` globally to give
+researchers and scanners time to detect malicious releases before adoption.
+`internalChecksFilter: "strict"` defers update branches until the age check
+passes. Existing grouping, approval rules and schedules remain unchanged.
+
+`minimumReleaseAgeBehaviour: "timestamp-optional"` keeps updates eligible
+when their datasource supplies no release timestamp; these updates receive
+no age protection and Renovate reports a warning on the Dependency Dashboard.
+`minimumReleaseAgePackageManagerSync: true` (experimental in Renovate) makes
+Renovate pass the same seven days to `cargo update` as
+`CARGO_REGISTRY_GLOBAL_MIN_PUBLISH_AGE`. This covers weekly lockfile
+maintenance and transitive crates. Security updates get no age limit.
+
+A full `cargo update`, which lockfile maintenance runs, re-resolves every
+crate and **downgrades** locked versions younger than seven days (seen with
+Cargo 1.100: `smallvec` 1.16.7 → 1.16.6). This can revert a security fix
+merged in the past week, so check lockfile maintenance PRs for downgrades.
+
+Cargo only checks publish age since 1.100, so `constraints.rust` is `"1.100"`.
+It selects the toolchain Renovate runs, not the release compiler. Renovate
+45.47.1 silently ignores the range form `>=1.100.0` here
+(`lib/modules/versioning/rust-release-channel/index.ts`: `isValid` rejects it),
+so keep it a release channel. A git dependency in `Cargo.lock` would not be
+age-checked and would stop Renovate relying on Cargo for lockfile
+maintenance (`lib/modules/manager/cargo/minimum-release-age.ts`).
+
+The delay reduces risk; it does not detect malware. See
+[Renovate's Minimum Release Age documentation](https://docs.renovatebot.com/key-concepts/minimum-release-age/).
 
 ## Gotchas
 
