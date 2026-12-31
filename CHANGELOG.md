@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.1](https://github.com/backend-bunny/talos-nyckelpiga/compare/v0.4.0...v0.4.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#54](https://github.com/backend-bunny/talos-nyckelpiga/issues/54)) ([87470e7](https://github.com/backend-bunny/talos-nyckelpiga/commit/87470e7726cd6df149f0784b3b17f186f1b7ddec))
+* **deps:** lock file maintenance ([#58](https://github.com/backend-bunny/talos-nyckelpiga/issues/58)) ([4e860ed](https://github.com/backend-bunny/talos-nyckelpiga/commit/4e860ed3181fc6ad648d66620288b7d5a9c995fe))
+* **deps:** lock file maintenance ([#59](https://github.com/backend-bunny/talos-nyckelpiga/issues/59)) ([2318e31](https://github.com/backend-bunny/talos-nyckelpiga/commit/2318e3144cf2924a2a0bac2ea5a0a4a26bc7f621))
+* **deps:** update build toolchain ([#55](https://github.com/backend-bunny/talos-nyckelpiga/issues/55)) ([7606c81](https://github.com/backend-bunny/talos-nyckelpiga/commit/7606c819a04138cb1dd98b3f42a6124ce808177b))
+* **deps:** update rust crates ([#53](https://github.com/backend-bunny/talos-nyckelpiga/issues/53)) ([ffc914b](https://github.com/backend-bunny/talos-nyckelpiga/commit/ffc914ba9888fdfd13b87d7fcc90ab28f5e703c0))
+
 ## [0.4.0](https://github.com/backend-bunny/talos-nyckelpiga/compare/v0.3.2...v0.4.0) (2026-12-19)
 
 
