@@ -10,7 +10,7 @@
   "internalChecksFilter": "strict",
   "minimumReleaseAgePackageManagerSync": true,
   "constraints": {
-    "rust": "1.100"
+    "rust": "1.101"
   },
   "customManagers": [
     {
